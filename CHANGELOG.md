@@ -5,7 +5,7 @@ All notable changes to Esmo Accessibility Scanner, called Accessibility Guardian
 ## Unreleased
 
 ### Fixed
-- **No duplicate skip link on classic themes that have their own.** The "Add skip link" fix printed its link on every classic theme, so themes such as Astra, GeneratePress, Kadence and the Twenty themes ended up with two "Skip to content" links. `frontend-fixes.js` now removes the plugin's link when the page already has an in-page link whose class or id mentions "skip", outside `main`, `article` and `footer`, with an existing target. Without JavaScript both links stay, as before.
+- **No duplicate skip link on classic themes that have their own.** The "Add skip link" fix printed its link on every classic theme, so themes such as Astra, GeneratePress, Kadence and the Twenty themes ended up with two "Skip to content" links. `frontend-fixes.js` now removes the plugin's link when the page already has an in-page link whose class or id mentions "skip", outside `main`, `article` and `footer`, that leads to the main content (the plugin's own target, the `main` region, or a wrapper or part of it). A theme link that only skips to the navigation, the search or the footer does not count, so the plugin's link stays. Without JavaScript both links stay, as before.
 
 ## WordPress 7.2 compatibility — 2026-11-26
 
