@@ -28,6 +28,41 @@
 		}
 	}
 
+	/**
+	 * Remove the plugin's skip link when the theme already prints one.
+	 *
+	 * A theme skip link is an in-page link whose class or id mentions "skip",
+	 * outside the main content, whose target exists. Two identical
+	 * "Skip to content" links are noise for keyboard and screen reader users.
+	 */
+	function dedupeSkipLink() {
+		var ours = document.querySelector( 'a.esmoas-skip-link' );
+		if ( ! ours ) {
+			return;
+		}
+		var links = document.querySelectorAll( 'a[href^="#"]' );
+		for ( var i = 0; i < links.length; i++ ) {
+			var link = links[ i ];
+			if ( link === ours || link.closest( 'main, [role="main"], article, footer' ) ) {
+				continue;
+			}
+			var marker = ( link.getAttribute( 'class' ) || '' ) + ' ' + ( link.id || '' );
+			if ( ! /skip/i.test( marker ) ) {
+				continue;
+			}
+			var id = '';
+			try {
+				id = decodeURIComponent( link.getAttribute( 'href' ).slice( 1 ) );
+			} catch ( e ) {
+				continue;
+			}
+			if ( id && document.getElementById( id ) ) {
+				ours.parentNode.removeChild( ours );
+				return;
+			}
+		}
+	}
+
 	function fixViewport() {
 		var meta = document.querySelector( 'meta[name="viewport"]' );
 		if ( ! meta ) {
@@ -153,6 +188,9 @@
 	}
 
 	function init() {
+		if ( flags.dedupeSkipLink ) {
+			dedupeSkipLink();
+		}
 		if ( flags.ensureHtmlLang ) {
 			ensureHtmlLang();
 		}

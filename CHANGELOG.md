@@ -2,12 +2,18 @@
 
 All notable changes to Esmo Accessibility Scanner, called Accessibility Guardian up to 1.2.0. The WordPress.org changelog lives in [`readme.txt`](readme.txt).
 
+## Unreleased
+
+### Fixed
+- **No duplicate skip link on classic themes that have their own.** The "Add skip link" fix printed its link on every classic theme, so themes such as Astra, GeneratePress, Kadence and the Twenty themes ended up with two "Skip to content" links. `frontend-fixes.js` now removes the plugin's link when the page already has an in-page link whose class or id mentions "skip", outside `main`, `article` and `footer`, with an existing target. Without JavaScript both links stay, as before.
+
 ## WordPress 7.2 compatibility — 2026-11-26
 
 No new version: 1.3.1 works unchanged with WordPress 7.2 and PHP 8.6.
 
 - `readme.txt`: `Tested up to: 7.2`.
 - Tested on WordPress 7.2-RC3 with PHP 8.5: full-site and single-page scans, the toolbar shortcut next to the new SVG toolbar icons, the menu icon next to the new SVG menu icons, Issues, Settings with every automatic fix on, CSV and JSON export. No PHP notices or deprecations with `WP_DEBUG_LOG`, no browser console errors.
+- Re-tested on 7.2-RC5 with PHP 8.5.13 (2026-12-07), with Astra and the Theme Unit Test data: full-site scan of 86 URLs, single-page scan, Issues and pagination (RC5 changed KSES), Settings with every automatic fix on, CSV and JSON export. Nothing in `debug.log`, no browser console errors.
 - PHP 8.6: lint and PHPUnit pass; CI now also runs PHP 8.6.
 - The plugin does not use jQuery, the REST API, the Abilities API, the Interactivity API, `@wordpress/components` or media uploads, so the other 7.2 changes do not affect it.
 
