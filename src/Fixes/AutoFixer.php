@@ -25,6 +25,7 @@ final class AutoFixer {
 	 * @var array<int, string>
 	 */
 	private const JS_FIXES = array(
+		'add_skip_link',
 		'add_html_lang',
 		'new_window_warning',
 		'fix_viewport',
@@ -145,6 +146,7 @@ final class AutoFixer {
 			'esmoasFixes',
 			array(
 				'flags' => array(
+					'dedupeSkipLink'         => $this->on( 'add_skip_link' ),
 					'ensureHtmlLang'         => $this->on( 'add_html_lang' ),
 					'newWindowWarning'       => $this->on( 'new_window_warning' ),
 					'fixViewport'            => $this->on( 'fix_viewport' ),
@@ -185,7 +187,9 @@ final class AutoFixer {
 	 * Output a skip-to-content link at the top of the page.
 	 *
 	 * Block themes already receive a skip link from WordPress core, so a second
-	 * one is only added for classic themes.
+	 * one is only added for classic themes. Many classic themes (Astra,
+	 * GeneratePress, Kadence, the Twenty themes…) print their own skip link
+	 * too; the front-end script removes this one when it finds such a link.
 	 */
 	public function render_skip_link(): void {
 		if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
